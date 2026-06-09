@@ -15,7 +15,7 @@
 import { Pool, type PoolClient } from "pg";
 import { DsqlSigner } from "@aws-sdk/dsql-signer";
 
-const endpoint = requireEnv("DSQL_ENDPOINT"); // e.g. <cluster-id>.dsql.eu-central-1.on.aws
+const endpoint = requireEnv("PGHOST"); // e.g. <cluster-id>.dsql.eu-central-1.on.aws
 const region = process.env.AWS_REGION ?? "eu-central-1";
 const roleArn = process.env.AWS_ROLE_ARN; // set in prod for Vercel OIDC
 
@@ -27,7 +27,7 @@ function requireEnv(name: string): string {
 
 /** Credentials provider: Vercel OIDC in prod, default SDK chain (AWS profile) in dev. */
 async function credentials() {
-  if (roleArn) {
+  if (roleArn && process.env.VERCEL) {
     // Lazy import so local dev / tests don't require the Vercel runtime package.
     const { awsCredentialsProvider } = await import("@vercel/functions/oidc");
     return awsCredentialsProvider({ roleArn });
@@ -37,10 +37,11 @@ async function credentials() {
 
 /** Sign a fresh DSQL auth token. `admin` connects to db `postgres`. */
 async function authToken(): Promise<string> {
+  const creds = await credentials();
   const signer = new DsqlSigner({
     hostname: endpoint,
     region,
-    credentials: await credentials(),
+    ...(creds ? { credentials: creds } : {}),
   });
   // Use getDbConnectAuthToken() instead if you connect as a non-admin DB role.
   return signer.getDbConnectAdminAuthToken();

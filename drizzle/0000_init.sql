@@ -11,7 +11,7 @@
 --   * The migrate script runs each statement on its own (DSQL forbids mixing DDL
 --     and DML in a single transaction).
 
-CREATE TABLE drops (
+CREATE TABLE IF NOT EXISTS drops (
   id                TEXT PRIMARY KEY,
   merchant_id       TEXT NOT NULL,
   slug              TEXT NOT NULL,
@@ -24,7 +24,7 @@ CREATE TABLE drops (
   created_at        TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 
-CREATE TABLE units (
+CREATE TABLE IF NOT EXISTS units (
   id               TEXT PRIMARY KEY,
   drop_id          TEXT NOT NULL,
   label            TEXT NOT NULL,
@@ -33,12 +33,12 @@ CREATE TABLE units (
   hold_expires_at  TIMESTAMPTZ
 );
 
-CREATE TABLE counters (
+CREATE TABLE IF NOT EXISTS counters (
   drop_id    TEXT PRIMARY KEY,
   remaining  INTEGER NOT NULL
 );
 
-CREATE TABLE reservations (
+CREATE TABLE IF NOT EXISTS reservations (
   id               TEXT PRIMARY KEY,
   drop_id          TEXT NOT NULL,
   unit_id          TEXT,
@@ -50,7 +50,7 @@ CREATE TABLE reservations (
   created_at       TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 
-CREATE TABLE orders (
+CREATE TABLE IF NOT EXISTS orders (
   id               TEXT PRIMARY KEY,
   drop_id          TEXT NOT NULL,
   unit_id          TEXT,

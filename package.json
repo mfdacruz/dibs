@@ -8,8 +8,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "migrate": "tsx scripts/migrate.ts",
-    "load-test": "tsx scripts/load-test.ts",
+    "migrate": "tsx --env-file=.env --env-file=.env scripts/migrate.ts",
+    "load-test": "tsx --env-file=.env --env-file=.env scripts/load-test.ts",
     "db:generate": "drizzle-kit generate"
   },
   "dependencies": {

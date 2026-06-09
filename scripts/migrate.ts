@@ -12,7 +12,7 @@ async function main() {
   const statements = sql
     .split(/;\s*$/m)
     .map((s) => s.trim())
-    .filter((s) => s.length && !s.startsWith("--"));
+    .filter((s) => s.replace(/--[^\n]*/g, "").trim().length > 0);
 
   const client = await pool.connect();
   try {
