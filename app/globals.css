@@ -1,0 +1,156 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+
+  /* Core palette — industrial control-room */
+  --color-background: #0b0b0c;
+  --color-foreground: #e9e9ea;
+
+  --color-panel: #111113;
+  --color-panel-2: #131316;
+  --color-inset: #0e0e10;
+
+  --color-graphite: #1c1c20;
+  --color-graphite-2: #2a2a30;
+  --color-hairline: #232327;
+  --color-muted: #6b6b73;
+  --color-muted-2: #8b8b94;
+
+  /* Signal accents */
+  --color-volt: #c6f432;
+  --color-volt-dim: #8ba822;
+  --color-amber: #ffb020;
+  --color-danger: #ff5a5a;
+
+  --color-card: #111113;
+  --color-card-foreground: #e9e9ea;
+  --color-border: #232327;
+  --color-ring: #c6f432;
+
+  --radius: 2px;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-hairline);
+  }
+
+  html {
+    background-color: var(--color-background);
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    /* faint dotted grid */
+    background-image: radial-gradient(var(--color-graphite) 1px, transparent 1px);
+    background-size: 22px 22px;
+    background-position: -1px -1px;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* tabular numbers everywhere mono is used */
+  .font-mono {
+    font-feature-settings: "tnum" 1, "zero" 1;
+    font-variant-numeric: tabular-nums;
+  }
+
+  ::selection {
+    background: var(--color-volt);
+    color: #0b0b0c;
+  }
+}
+
+@layer utilities {
+  .hairline {
+    border: 1px solid var(--color-hairline);
+  }
+
+  .inset-panel {
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.02), inset 0 0 0 1px rgba(255, 255, 255, 0.015);
+  }
+
+  .grid-fade {
+    -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, black 40%, transparent 100%);
+    mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, black 40%, transparent 100%);
+  }
+
+  .glow-volt {
+    box-shadow: 0 0 0 1px var(--color-volt), 0 0 24px -6px var(--color-volt);
+  }
+
+  .text-volt {
+    color: var(--color-volt);
+  }
+}
+
+/* ---- signature motion ---- */
+@keyframes tick-down {
+  0% {
+    transform: translateY(-6px) scale(1.04);
+    opacity: 0.6;
+  }
+  60% {
+    transform: translateY(1px) scale(0.99);
+  }
+  100% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+
+.animate-tick {
+  animation: tick-down 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@keyframes row-flick {
+  0% {
+    transform: translateY(-14px);
+    opacity: 0;
+    background-color: rgba(198, 244, 50, 0.14);
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+    background-color: transparent;
+  }
+}
+
+.animate-flick {
+  animation: row-flick 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes pulse-live {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+.animate-live {
+  animation: pulse-live 1.4s ease-in-out infinite;
+}
+
+@keyframes scan {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.animate-scan::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(198, 244, 50, 0.08), transparent);
+  animation: scan 1.6s linear infinite;
+}
